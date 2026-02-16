@@ -1,0 +1,8 @@
+; Sticks & Stones - PvP Domination Overhaul
+; Start primitive, fight for scrap, escalate to armor.
+{mod
+	{name "SticksAndStones"}
+	{desc "Sticks & Stones - A PvP domination overhaul. Start primitive, fight for scrap, escalate to armor. Both teams play Germany for mirror balance."}
+	{minGameVersion "1.000"}
+	{maxGameVersion "2.000"}
+}

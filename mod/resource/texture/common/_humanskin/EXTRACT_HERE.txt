@@ -1,0 +1,11 @@
+SOLDIER SKIN TEXTURES GO HERE
+==============================
+
+Extract soldier skin/uniform textures from:
+  <Steam>\steamapps\common\Call to Arms - Gates of Hell\resource\texture\common.pak
+  Inside the pak: _humanskin\
+
+Each nation has subfolders. Note: some nations have TWO folders
+(e.g., Finland has "Finland" with older skins and "Finnish" with newer ones).
+
+Edit with GIMP, export as .dds (Compression: None, No mipmaps).

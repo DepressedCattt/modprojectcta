@@ -1,0 +1,14 @@
+VEHICLE DAMAGE SCHEMATIC IMAGES GO HERE
+=========================================
+
+Extract from:
+  <Steam>\steamapps\common\Call to Arms - Gates of Hell\resource\interface.pak
+  Inside the pak: interface\scene\vehicle_view\
+
+Each vehicle has a subfolder containing:
+  - A static body image (the base vehicle schematic)
+  - A damage\ subfolder with individual damaged component images
+    (gun barrel, left track, right track, turret, etc.)
+
+These images overlay on top of each other to show real-time damage in-game.
+If you add new vehicles, create matching vehicle_view entries for them.

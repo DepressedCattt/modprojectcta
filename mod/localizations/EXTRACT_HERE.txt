@@ -1,0 +1,10 @@
+LOCALIZATION ROOT
+==================
+
+The actual localization files go in:
+  localization/default/interface/text/desc/
+
+See the EXTRACT_AND_EDIT_HERE.txt file in that folder for details.
+
+You may also need to copy desc.lng from vanilla into this folder
+for general game text overrides.

@@ -1,0 +1,29 @@
+VEHICLE TEXTURES GO HERE
+========================
+
+Extract vehicle texture folders from your game's texture pak files:
+  <Steam>\steamapps\common\Call to Arms - Gates of Hell\resource\texture\common.pak
+  Inside the pak: _vehicle\
+
+Each vehicle has its own subfolder organized by nation and type.
+Textures are .dds files that you edit with GIMP 2/3.
+
+TEXTURE VARIANTS:
+  #camo    = camouflage pattern
+  #grey    = plain base color (e.g., Panzergrau)
+  #winter  = winter/snow map variant
+  bp       = blueprint image
+  sp       = singleplayer/campaign specific
+  _x       = damaged state
+  _xx      = destroyed state
+
+HOW TO EDIT:
+  1. Open the .dds file in GIMP
+  2. Edit the texture (paint camo, add markings, etc.)
+  3. Export As -> .dds format
+  4. Settings: Compression = None, No mipmaps
+  5. Save to this folder maintaining the same subfolder structure
+
+TIP: The texture is a "flat" UV-unwrapped version. The game maps it
+onto the 3D model. It takes some experimenting to figure out which 
+part of the flat image corresponds to which part of the vehicle.

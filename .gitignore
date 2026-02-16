@@ -1,0 +1,55 @@
+# ===========================================
+# Gates of Hell Mod - .gitignore
+# ===========================================
+
+# Binary texture files (large, use GIMP to edit)
+*.dds
+*.tga
+*.psd
+*.xcf
+
+# Compressed game archives
+*.pak
+
+# Sound/music files (large binaries)
+*.wav
+*.mp3
+*.ogg
+
+# 3D model files
+*.ply
+*.mtl
+*.obj
+*.fbx
+*.blend
+*.blend1
+
+# Build artifacts
+*.bak
+*.tmp
+*.log
+
+# Windows junk
+Thumbs.db
+desktop.ini
+*.lnk
+
+# Editor junk
+*.swp
+*.swo
+*~
+.vs/
+.vscode/
+
+# Vanilla reference files (extracted from game, don't commit)
+vanilla_reference/
+
+# Keep the mod structure directories even if empty
+!mod/resource/texture/common/_vehicle/.gitkeep
+!mod/resource/texture/common/_human/.gitkeep
+!mod/resource/texture/common/_humanskin/.gitkeep
+!mod/resource/entity/-vehicle/.gitkeep
+!mod/resource/entity/-construction/.gitkeep
+!mod/resource/interface/scene/**/.gitkeep
+!mod/resource/sound/.gitkeep
+!mod/resource/music/.gitkeep

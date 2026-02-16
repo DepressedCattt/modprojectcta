@@ -1,0 +1,9 @@
+MULTIPLAYER UNIT CALL-IN ICONS GO HERE
+========================================
+
+Extract from:
+  <Steam>\steamapps\common\Call to Arms - Gates of Hell\resource\interface.pak
+  Inside the pak: interface\scene\unit_icon\
+
+These are the pictures shown in the multiplayer call-in menu on the right side.
+Templates for German and Soviet icons are included in the vanilla files.

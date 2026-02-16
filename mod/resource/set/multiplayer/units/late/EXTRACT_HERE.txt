@@ -1,0 +1,36 @@
+MULTIPLAYER UNIT ROSTERS - CORE FILE FOR STICKS & STONES
+==========================================================
+
+THIS IS THE MOST IMPORTANT FOLDER FOR THE MOD.
+
+Extract from gamelogic.pak -> set/multiplayer/units/late/:
+  - units_ger.set    (German unit roster)
+  - units_rus.set    (Soviet unit roster)
+
+These files control:
+  - WHICH units appear in the domination call-in menu
+  - HOW MUCH each unit costs (Scrap/MP)
+  - Unit class tags and doctrine assignments
+
+FOR STICKS & STONES:
+  Phase 1 (cheap, available immediately):
+    - Basic rifle squads (K98/Mosin only)
+    - Scout/recon infantry
+    
+  Phase 2 (medium cost, unlocked after ~5 min or via unit timer):
+    - SMG squads (MP40/PPSh)
+    - MG teams (MG42/DP-28) 
+    - Mortar teams
+    - Light vehicles (Sdkfz 222, BA-64, halftracks)
+    - Basic AT infantry (Panzerfaust/PTRD)
+    
+  Phase 3 (very expensive, unlocked after ~12 min):
+    - Medium tanks (Panzer IV, T-34)
+    - Heavy tanks (Tiger, IS-2)
+    - Elite infantry (StG 44, full auto squads)
+    - Artillery/SPGs
+    - Officers with air support
+
+EXAMPLE unit entry format:
+  ("squad_with3types_conquest" side(ger) period(late) 
+   name(squad_rifle_primitive) c1(nco:1) c2(rifleman_1:4) c3(rifleman_2:4))

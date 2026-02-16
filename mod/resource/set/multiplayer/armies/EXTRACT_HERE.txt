@@ -1,0 +1,14 @@
+MULTIPLAYER ARMY DEFINITIONS
+==============================
+
+Extract from gamelogic.pak -> set/multiplayer/armies/
+
+This folder contains army composition and doctrine definitions.
+
+FOR STICKS & STONES:
+  Doctrines could be reworked to fit the escalation theme:
+  - Doctrine A: Faster Phase 2 unlock (rushes mid-tier)
+  - Doctrine B: Cheaper Phase 3 units (long-game investment)
+  - Doctrine C: Stronger primitives (holds ground in Phase 1)
+  
+  This is a later-stage feature. Get the base 3-phase system working first.

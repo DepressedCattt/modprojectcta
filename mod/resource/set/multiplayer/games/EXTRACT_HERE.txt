@@ -1,0 +1,17 @@
+MULTIPLAYER GAME MODE SETTINGS
+================================
+
+Extract from gamelogic.pak -> set/multiplayer/games/
+
+This folder contains the configuration files for multiplayer game modes
+including Domination, Battle Zones, etc.
+
+FOR STICKS & STONES:
+  Look for domination-specific settings that control:
+  - Resource generation rate from captured zones
+  - Starting resources
+  - Victory point thresholds
+  - Zone capture speed/weight
+
+  These are KEY to making the Scrap economy feel right.
+  Zone income needs to be the PRIMARY source of Scrap.

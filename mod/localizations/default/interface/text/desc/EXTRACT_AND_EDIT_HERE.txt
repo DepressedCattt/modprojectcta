@@ -1,0 +1,30 @@
+LOCALIZATION FILES FOR STICKS & STONES
+=======================================
+
+This folder is where you place .pot files to rename game text.
+
+FILES TO COPY FROM VANILLA:
+  Source: <game dir>\localization\ (look inside localization .pak files)
+  
+  Copy these and edit them:
+  - desc_breed_mp_ger.pot   (German breed/soldier descriptions)
+  - desc_breed_mp_rus.pot   (Soviet breed/soldier descriptions)
+  - desc_squad_ger.pot      (German squad names for multiplayer)
+  - desc_squad_rus.pot      (Soviet squad names for multiplayer)
+  - desc_squad_ger_dcg_late.pot  (German squad names for conquest, if applicable)
+  - desc_squad_rus_dcg_late.pot  (Soviet squad names for conquest, if applicable)
+
+FORMAT:
+  msgctxt "desc/squad/squad_name(ger)"
+  msgid "Display Name Here"
+  msgstr ""
+
+STICKS & STONES GOALS:
+  1. Rename Manpower references to "Scrap" wherever possible
+  2. Give all primitive units thematic names (e.g. "Scrounger Squad", "Militia Rifles")
+  3. Give Phase 2/3 units escalation-themed names
+  4. Write short descriptions that fit the Sticks & Stones vibe
+
+NOTE: The Manpower -> Scrap rename may require editing interface layout files
+in addition to desc files. We'll figure out the exact scope once we extract
+the vanilla localization files and search for all "Manpower" references.

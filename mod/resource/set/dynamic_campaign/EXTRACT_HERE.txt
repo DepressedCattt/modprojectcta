@@ -1,0 +1,18 @@
+CONQUEST CAMPAIGN SETTINGS
+===========================
+
+Lower priority for Sticks & Stones (domination-focused mod).
+But if supporting Conquest mode, extract from gamelogic.pak -> set/dynamic_campaign/:
+
+  - dcg_easy.inc / dcg_normal.inc / dcg_hard.inc / dcg_heroic.inc
+  - unit_research_ger.set / unit_research_rus.set
+  - resources_low.inc / resources_standard.inc / resources_high.inc / resources_veryhigh.inc
+
+The research tree files (unit_research_*.set) could be restructured to match
+the Sticks & Stones three-phase escalation:
+  - Research Tier 1: Primitive infantry only
+  - Research Tier 2: Mid-tier weapons + light vehicles
+  - Research Tier 3: Armor + elite units
+
+The resources_*.inc files control starting resources and income rates,
+which maps directly to the "start poor, earn through control" philosophy.

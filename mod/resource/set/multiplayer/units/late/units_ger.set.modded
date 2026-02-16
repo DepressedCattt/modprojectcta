@@ -1,0 +1,393 @@
+;SDL
+
+;////////////////// STICKS & STONES v0.1 //////////////////
+;
+; Three-phase domination overhaul.
+; Both teams use this faction (Germany) for mirror balance.
+;
+; PHASE 1 - STICKS & STONES  (cd=0)      : Bolt-actions, grenades, scouts
+; PHASE 2 - SCRAP WAR        (cd=300-600) : SMGs, MGs, light vehicles, AT
+; PHASE 3 - IRON RAIN         (cd=900+)   : Armor, elite infantry, artillery
+;
+; cd() = cooldown delay in seconds before unit is available
+; ci() = cooldown interval between repeat purchases
+; cost() = Scrap (MP) cost
+;
+; No doctrines for v0.1 - phase timing IS the gameplay.
+;
+;//////////////////////////////////////////////////////////
+
+
+;_________________________________________________
+;|                                                |
+;|          PHASE 1 - STICKS & STONES             |
+;|          Available immediately (cd=0)          |
+;|________________________________________________|
+
+
+;=========== PHASE 1 INFANTRY SQUADS (inf1) ===========
+
+; Ersatz Grenadier Squad - Basic rifle infantry, K98s only
+; The bread and butter of Phase 1. Cheap, expendable, fight for territory.
+("squad_with4types_doc" side(ger) name(squad_ersatz_gren_late_all) d(late_ger_allround) period(late) scf(1) cd(0) ci(45) g(squad_1) c1(ersatz_gren_sl:1) c2(ersatz_gren_sl_asst:1) c3(ersatz_gren_rifle_pzf2:1) c4(ersatz_gren_rifle:6) b(inf1) t())
+
+; Volkssturm Squad - Desperate militia. Even cheaper, even worse.
+; Some carry Panzerfaust for emergency AT in case Phase 2 vehicles show up early.
+("squad_with4types_doc_i" side(ger) name(squad_volkssturm_late_def_1) d(late_ger_allround) period(late) scf(1) cd(0) ci(45) g(squad_1) c1(volkssturm_pol:1) c2(volkssturm_rifle:4) c3(volkssturm_pzf:3) c4(volkssturm_smg:1) b(inf1) i(104) t())
+("squad_with4types_doc_i" side(ger) name(squad_volkssturm_late_def_2) d(late_ger_allround) period(late) scf(1) cd(0) ci(45) g(squad_1) c1(volkssturm_pol:1) c2(volkssturm_rifle:2) c3(volkssturm_pzf:3) c4(volkssturm_smg:3) b(inf1) i(104) t())
+("squad_with5types_doc_i" side(ger) name(squad_volkssturm_late_def_3) d(late_ger_allround) period(late) scf(1) cd(0) ci(45) g(squad_1) c1(volkssturm_pol:1) c2(volkssturm_rifle:4) c3(volkssturm_pzf:3) c4(volkssturm_smg:2) c5(volkssturm_mg:1) b(inf1) i(104) t())
+
+; Landesschutzen Squad - Rear-area garrison troops. Bare minimum gear.
+("squad_with3types_doc" side(ger) name(squad_landes_late_sup) d(late_ger_allround) period(late) scf(1) cd(0) ci(45) g(squad_1) c1(landes_sl:1) c2(landes_sl_asst:1) c3(landes_rifle:7) b(inf1) t())
+
+; Kriegsmarine Squad - Naval infantry with basic rifles
+("squad_with4types_doc_i" side(ger) name(squad_km_late_def_1) d(late_ger_allround) period(late) scf(1) cd(0) ci(45) g(squad_1) c1(marine_sl:1) c2(marine_sl_asst:1) c3(marine_rifle_pzf:1) c4(marine_rifle:6) b(inf1) i(105) t())
+("squad_with4types_doc_i" side(ger) name(squad_km_late_def_2) d(late_ger_allround) period(late) scf(1) cd(0) ci(45) g(squad_1) c1(marine_sl:1) c2(marine_sl_asst:1) c3(marine_rifle_pzf:1) c4(marine_rifle:6) b(inf1) i(105) t())
+("squad_with6types_doc_i" side(ger) name(squad_km_late_def_3) d(late_ger_allround) period(late) scf(1) cd(0) ci(45) g(squad_1) c1(marine_sl:1) c2(marine_sl_asst:1) c3(marine_rifle_pzf:1) c4(marine_rifle:4) c5(marine_mg:1) c6(marine_mg_asst:1) b(inf1) i(105) t())
+
+; LW Fusilier Squad - Luftwaffe ground troops, slightly better than garrison
+("squad_with6types_doc" side(ger) name(squad_lw_fusilier_late_irr) d(late_ger_allround) period(late) scf(1) cd(0) ci(45) g(squad_1) c1(lw_fus_sl:1) c2(lw_fus_sl_asst:1) c3(lw_fus_smg:1) c4(lw_fus_rifle:4) c5(lw_fus_mg:1) c6(lw_fus_mg_asst:1) b(inf1) t())
+
+
+;=========== PHASE 1 INDIVIDUAL UNITS (inf2) ===========
+
+; Single rifleman - cheap scout/gap filler
+("single_with1type" side(ger) name(single_rifle) period(late) cd(0) ci(3) g(single_1) c1(rifleman_1:1) b(inf2) t() scf(1.25))
+
+; Medic - critical for Phase 1 attrition warfare
+("squad_with1types" side(ger) name(single_medic) period(late) cd(0) ci(0) g(single_medic) c1(medic:1) b(inf2) t(medic))
+
+; Engineers - foxholes and wire are Phase 1's "fortifications"
+("squad_with2types" side(ger) name(single_engineer) period(late) cd(0) ci(45) g(single_eng) c1(engineer_1:1) c2(engineer_2:1) b(inf2) t(engineer builder))
+
+
+;=========== PHASE 1 EMPLACEMENTS ===========
+
+; Supply crate - basic resupply
+{"inf_crate_ger"
+	("vehicle"  period(late) cd(0) ci(30) t(supply cannon) side(ger) crew(rifleman_1:2) g(supplybox) b(inf2) cw(1) cp(0)
+	cost(50)) {round_multiple 1.0}
+}
+
+
+;=========== PHASE 1 VEHICLES ===========
+
+; Motorcycle - fast scouting, capture zones early
+{"bmw_r71"
+	("vehicle2" period(late) cd(0) ci(30) g(wheel0) side(ger) t(vehicle) crew1(rifleman_1:1) crew2(mgun_2:1) b(vehicles) cw(1) cp(2)
+	cost(40))
+}
+
+; Kubelwagen - light armed transport
+{"kubelwagen_mg"
+	("vehicle"  period(late) cd(0) ci(30) g(wheel1) side(ger) t(vehicle) crew(mgun_2:2) b(vehicles) cw(1) cp(2)
+	cost(55))
+}
+
+; Kettenkrad - tiny transport
+{"kettenkrad"
+	("vehicle"  period(late) cd(0) ci(300) g(wheel7) side(ger) t(vehicle) crew(rifleman_1:1) b(vehicles) cw(1) cp(2)
+	cost(5))
+}
+
+
+;_________________________________________________
+;|                                                |
+;|          PHASE 2 - SCRAP WAR                   |
+;|          Available after ~5-10 min             |
+;|________________________________________________|
+
+
+;=========== PHASE 2 INFANTRY SQUADS (inf1) ===========
+
+; Grenadier Squad - Proper infantry with MG42 and mixed weapons
+; THE core Phase 2 squad. Worth saving Scrap for.
+("squad_with8types_doc" side(ger) name(squad_gren_late_def) d(late_ger_allround) period(late) scf(1) cd(300) ci(60) g(squad_2) c1(gren_sl:1) c2(gren_sl_asst:1) c3(gren_rifle_grenadier:1) c4(gren_sa:1) c5(gren_rifle_pzf:1) c6(gren_rifle:2) c7(gren_mg:1) c8(gren_mg_asst:1) b(inf1) t())
+
+; Volksgrenadier Squad - Mid-tier versatile infantry
+("squad_with7types_doc" side(ger) name(squad_volksg_late_all) d(late_ger_allround) period(late) scf(1) cd(300) ci(60) g(squad_2) c1(volksg_sl_smg:1) c2(volksg_sl_asst_smg:1) c3(volksg_rifle_grenadier:1) c4(volksg_rifle_pzf:1) c5(volksg_rifle:2) c6(volksg_mg:1) c7(volksg_mg_asst:1) b(inf1) t())
+
+; Volksgrenadier Sturm - SMG-heavy assault squad
+("squad_with5types_doc_i" side(ger) name(squad_volksg_sturm_late_all_1) d(late_ger_allround) period(late) scf(1) cd(360) ci(120) g(squad_2_smg) c1(volksg_sl_smg:1) c2(volksg_sl_asst:1) c3(volksg_stg_pzf:2) c4(volksg_smg:3) c5(volksg_sa:2) b(inf1) i(100) t())
+("squad_with6types_doc_i" side(ger) name(squad_volksg_sturm_late_all_2) d(late_ger_allround) period(late) scf(1) cd(360) ci(120) g(squad_2_smg) c1(volksg_sl:1) c2(volksg_sl_asst_smg:1) c3(volksg_stg_pzf:2) c4(volksg_stg:1) c5(volksg_smg:2) c6(volksg_sa:2) b(inf1) i(100) t())
+
+; Panzergrenadier Squad - Dedicated AT infantry with Panzerfausts
+("squad_with7types_doc_i" side(ger) name(squad_pzgren_late_def_1) d(late_ger_allround) period(late) scf(1) cd(360) ci(90) g(squad_2) c1(pzgren_sl:1) c2(pzgren_sl_asst:1) c3(pzgren_rifle:3) c4(pzgren_rifle_pzf:1) c5(pzgren_rifle_pzf2:1) c6(pzgren_mg:2) c7(pzgren_mg_asst:2) b(inf1) i(106) t())
+
+; Recon Squad - Fast, light, good for capping
+("squad_with5types_doc" side(ger) name(squad_recon_late_sup) d(late_ger_allround) period(late) scf(1) cd(300) ci(60) g(squad_2_recon) c1(recon_sl_rifle:1) c2(recon_sl_asst_rifle:1) c3(recon_rifle:2) c4(recon_mg:1) c5(recon_mg_asst:1) b(inf1) t())
+
+; Pioneer Squad - Engineers with mines, flamers, demolitions
+("squad_with10types_doc" side(ger) name(squad_pio_late_def) d(late_ger_allround) period(late) scf(1) cd(360) ci(90) g(squad_2) c1(pioneer_sl:1) c2(pioneer_sl_asst:1) c3(pioneer_sa:1) c4(pio_demo:1) c5(pioneer_pzf:1) c6(pio_miner_ap:1) c7(pio_miner_at:1) c8(pio_builder:1) c9(pioneer_mgun:1) c10(pioneer_mgun_asst:1) b(inf1) t())
+
+; LW Recon - LW intelligence squad with dual MGs
+("squad_with6types_doc" side(ger) name(squad_lw_recon_late_irr) d(late_ger_allround) period(late) scf(1) cd(300) ci(60) g(squad_2_recon) c1(lw_recon_sl:1) c2(lw_recon_sl_asst:1) c3(lw_recon_rifle_gren:1) c4(lw_recon_rifle_pzf:1) c5(lw_recon_mg:2) c6(lw_recon_mg_asst:2) b(inf1) t())
+
+; LW Jager - Luftwaffe field division infantry
+("squad_with6types_doc_i" side(ger) name(squad_lw_jager_late_irr_1) d(late_ger_allround) period(late) scf(1) cd(360) ci(90) g(squad_2) c1(lw_jag_sl:1) c2(lw_jag_sl_asst:1) c3(lw_jag_rifle_pzf:1) c4(lw_jag_rifle:4) c5(lw_jag_mg34:1) c6(lw_jag_mg_asst:1) b(inf1) i(108) t())
+
+
+;=========== PHASE 2 INDIVIDUAL UNITS (inf2) ===========
+
+; SMG soldier
+("single_with1type" side(ger) name(single_smg) period(late) cd(300) ci(5) g(single_1) c1(smg_1:1) b(inf2) t() scf(1.25))
+
+; Semi-auto rifle soldier
+("single_with1type" side(ger) name(single_sa) period(late) cd(300) ci(5) g(single_1) c1(rifleman_3:1) b(inf2) t() scf(1.25))
+
+; MG team
+("squad_with2types" side(ger) name(single_mg) period(late) cd(300) ci(60) g(single_mg) c1(mgun_1:1) c2(mgun_2:1) b(inf2) t())
+
+; AT team - Panzerschreck
+("squad_with2types" side(ger) name(single_bazooker) period(late) cd(300) ci(30) g(single_at) c1(antitank_1:1) c2(antitank_2:1) b(inf2) t())
+
+; Rifle grenade team
+("single_with2type" side(ger) name(single_riflegrenade) period(late) cd(300) ci(60) g(single_rifleg) c1(antitank_4:1) c2(antitank_5:1) b(inf2) t() scf(1.2))
+
+; AP Miners
+("squad_with1types" side(ger) name(single_ap_miner) period(late) cd(360) ci(60) g(single_apmine) c1(miner-ap:2) b(inf2) t(engineer miner))
+
+; AT Miners
+("squad_with1types" side(ger) name(single_at_miner) period(late) cd(360) ci(60) g(single_atmine) c1(miner-at:2) b(inf2) t(engineer miner))
+
+; Flamethrower
+("squad_with1types" side(ger) name(single_flamer) period(late) cd(480) ci(60) g(single_flamer) c1(flamer:1) b(inf2) t(flamer))
+
+; Sniper - expensive, powerful, mid-Phase 2
+("squad_with1types" side(ger) name(single_sniper) period(late) cd(480) ci(180) g(single_sniper) c1(sniper:1) b(inf2) t(sniper))
+
+
+;=========== PHASE 2 EMPLACEMENTS ===========
+
+; MG42 on tripod - area denial
+{"mg42_lafette"
+	("vehicle2" period(late) cd(300) ci(30) t(cannon) side(ger) crew1(mg_crew:1) crew2(mg_crew_asst:1) g(empl1) b(empl) cw(2) cp(2)
+	cost(110))
+}
+
+; 20mm Flak - light AA/anti-infantry
+{"20mm_flak30"
+	("vehicle"  period(late) cd(360) ci(60) t(cannon) side(ger) crew(artilleryman:2) g(empl2) b(empl) cw(1) cp(8)
+	cost(190))
+}
+
+; 28mm AT squeeze-bore - lightest AT gun
+{"28mm_pzb41"
+	("vehicle"  period(late) cd(360) ci(30) t(cannon) side(ger) crew(artilleryman:3) g(empl2) b(empl) cw(1) cp(6)
+	cost(155))
+}
+
+; 37mm Pak 36 - light AT
+{"37mm_pak36_late"
+	("vehicle"  period(late) cd(420) ci(60) t(cannon) side(ger) crew(artilleryman:4) g(empl3) b(empl) cw(1) cp(6)
+	cost(180))
+}
+
+; 80mm mortar - indirect fire, Phase 2's "artillery"
+{"80mm_sgrw34"
+	("vehicle"  period(late) cd(360) ci(60) t(cannon) side(ger) crew(artilleryman:2) g(empl7) b(empl) cw(1) cp(12)
+	cost(250))
+}
+
+; 75mm leIG 18 - infantry gun, versatile
+{"75mm_leig18"
+	("vehicle"  period(late) cd(480) ci(60) t(cannon mediumcan) side(ger) crew(artilleryman:4) g(empl3) b(empl) cw(1) cp(12)
+	cost(340))
+}
+
+
+;=========== PHASE 2 VEHICLES ===========
+
+; Transport truck
+{"kfz70"
+	("vehicle"  period(late) cd(300) ci(300) g(wheel2) side(ger) t(vehicle) crew(rifleman_1:1) b(vehicles) cw(1) cp(2)
+	cost(15))
+}
+{"blitz3_6"
+	("vehicle"  period(late) cd(300) ci(300) g(wheel2) side(ger) t(vehicle) crew(rifleman_1:1) b(vehicles) cw(1) cp(2)
+	cost(20))
+}
+
+; Sdkfz 221 - light armored car, scouting
+{"sdkfz221"
+	("vehicle2" period(late) cd(300) ci(60) g(wheel4) side(ger) t(vehicle) crew1(tankman_scout:1) crew2(tank_commander_scout:1) b(vehicles) cw(2) cp(4)
+	cost(130))
+}
+
+; Sdkfz 251 halftrack - armored transport with MG
+{"sdkfz251d_1"
+	("vehicle2"  period(late) cd(360) ci(60) g(wheel3) side(ger) t(vehicle) crew1(mg_crew_asst:1) crew2(mg_crew:1) b(vehicles) cw(2) cp(4)
+	cost(115))
+}
+
+; Sdkfz 222 - 20mm autocannon armored car
+{"sdkfz222a"
+	("vehicle2" period(late) cd(420) ci(60) g(wheel8) side(ger) t(vehicle) crew1(tankman_scout:2) crew2(tank_commander_scout:1) b(vehicles) cw(2) cp(8)
+	cost(225))
+}
+
+; Sdkfz 231 - heavy armored car
+{"sdkfz231"
+	("vehicle2" period(late) cd(480) ci(60) g(wheel9) side(ger) t(vehicle) crew1(tankman_scout:3) crew2(tank_commander_scout:1) b(vehicles) cw(2) cp(8)
+	cost(225))
+}
+
+; Blitz truck with Flak 30 - mobile AA
+{"blitz3_6_flak30"
+	("vehicle" period(late) cd(420) ci(60) g(wheel5) side(ger) t(vehicle) crew(artilleryman:4) b(vehicles) cw(2) cp(8)
+	cost(220))
+}
+
+; Supply trucks - needed to keep the war machine running
+{"blitz3_6_art_ammo"
+	("vehicle"  period(late) cd(300) ci(30) g(supply1) side(ger) t(vehicle supply) crew(rifleman_1:1) b(vehicles) cw(1) cp(6)
+	cost(190))
+}
+{"blitz3_6_fuel"
+	("vehicle"  period(late) cd(300) ci(30) g(supply2) side(ger) t(vehicle supply) crew(rifleman_1:1) b(vehicles) cw(1) cp(2)
+	cost(90))
+}
+{"blitz3_6_engineering"
+	("vehicle2" period(late) cd(300) ci(30) g(supply3) side(ger) t(vehicle supply engtruck) crew1(engineer_1:1) crew2(engineer_2:1) b(vehicles) cw(1) cp(2)
+	cost(80))
+}
+
+
+;_________________________________________________
+;|                                                |
+;|          PHASE 3 - IRON RAIN                   |
+;|          Available after ~15-23 min            |
+;|________________________________________________|
+
+
+;=========== PHASE 3 INFANTRY SQUADS (inf1) ===========
+
+; Sturmgrenadier Squad - StG44 assault troops, terrifying in CQB
+("squad_with4types_doc" side(ger) name(squad_sturmgren_late_sup) d(late_ger_allround) period(late) scf(1) cd(900) ci(120) g(squad_2_smg) c1(gren_sturm_sl:1) c2(gren_sturm_sl_asst:1) c3(gren_sturm_pzf:2) c4(gren_sturm_stg:5) b(inf1) t())
+
+; Panzergrenadier Sturm - Elite motorized assault infantry
+("squad_with4types_doc" side(ger) name(squad_pz_sturmgren_late_off) d(late_ger_allround) period(late) scf(1) cd(900) ci(120) g(squad_2_smg) c1(pzgren_sturm_sl:1) c2(pzgren_sturm_sl_asst:1) c3(pzgren_sturm_pzf:1) c4(pzgren_sturm_stg:5) b(inf1) t())
+
+; Fusilier Squad - Veteran marksmen, excellent mid-range
+("squad_with5types_doc_i" side(ger) name(squad_fus_smg_late_all_1) d(late_ger_allround) period(late) scf(1) cd(900) ci(120) g(squad_3) c1(fusilier_sl:1) c2(fusilier_sl_asst_smg:1) c3(fusilier_smg_pzf:1) c4(fusilier_smg_pzf2:1) c5(fusilier_smg:5) b(inf1) i(102) t())
+
+; Jager Squad - Light infantry, fast and deadly
+("squad_with7types_doc" side(ger) name(squad_jager_late_all) d(late_ger_allround) period(late) scf(1) cd(900) ci(120) g(squad_3) c1(jager_sl:1) c2(jager_sl_asst:1) c3(jager_smg:4) c4(jager_smg_pzf:1) c5(jager_rifle_pzf:1) c6(jager_mg:1) c7(jager_mg_asst:1) b(inf1) t())
+
+; Begleitgrenadier Squad - Tank escort infantry, heavy AT capability
+("squad_with7types_doc" side(ger) name(squad_begleitgren_late_off) d(late_ger_allround) period(late) scf(1) cd(1080) ci(150) g(squad_3) c1(begleitgren_sl:1) c2(begleitgren_sl_asst:1) c3(begleitgren_rifle_pzf:2) c4(begleitgren_rifle:2) c5(begleitgren_at:1) c6(begleitgren_mg:2) c7(begleitgren_mg_asst:2) b(inf1) t())
+
+; Gebirgsjager Squad - Elite mountain troops, endgame infantry
+("squad_with8types_doc" side(ger) name(squad_gebirgs_late_all) d(late_ger_allround) period(late) scf(1) cd(1200) ci(180) g(squad_4) c1(gebirgs_sl:1) c2(gebirgs_sl_asst:1) c3(gebirgs_smg:1) c4(gebirgs_smg_pzf:2) c5(gebirgs_stg:2) c6(gebirgs_rifle:1) c7(gebirgs_mg:1) c8(gebirgs_mg_asst:1) b(inf1) t())
+
+; Fallschirmjager Squad - Paratrooper elite, the best infantry in the game
+("squad_with7types_doc_i" side(ger) name(squad_fallschirm_late_irr_1) d(late_ger_allround) period(late) scf(1) cd(1380) ci(180) g(squad_4) c1(fallsch_sl:1) c2(fallsch_sl_asst_fg:1) c3(fallsch_rifle_pzf:1) c4(fallsch_sa:1) c5(fallsch_rifle_grenadier:2) c6(fallsch_mg:2) c7(fallsch_mg_asst:2) b(inf1) i(112) t())
+("squad_with6types_doc_i" side(ger) name(squad_fallschirm_late_irr_2) d(late_ger_allround) period(late) scf(1) cd(1380) ci(180) g(squad_4) c1(fallsch_sl:1) c2(fallsch_sl_asst_stg:1) c3(fallsch_sa_pzf:2) c4(fallsch_rifle_grenadier:2) c5(fallsch_mg:2) c6(fallsch_mg_asst:2) b(inf1) i(112) t())
+
+
+;=========== PHASE 3 INDIVIDUAL UNITS (inf2) ===========
+
+; Officer - call-in abilities, very high capture weight
+("squad_with1types" side(ger) name(single_officer) period(late) cd(900) ci(180) g(single_officer) c1(officer:1) b(inf2) t(officer))
+
+; Tank crew - needed to re-crew abandoned vehicles
+("squad_with2types" side(ger) name(single_tankman) period(late) cd(900) ci(150) g(single_crew) c1(tank_commander:1) c2(tankman:4) b(inf2) t())
+
+
+;=========== PHASE 3 EMPLACEMENTS ===========
+
+; 50mm Pak 38 - medium AT gun
+{"50mm_pak38_late"
+	("vehicle"  period(late) cd(900) ci(60) t(cannon mediumcan) side(ger) crew(artilleryman:4) g(empl4) b(empl) cw(1) cp(12)
+	cost(230))
+}
+
+; 75mm Pak 40 - THE anti-tank gun. Can kill any tank.
+{"75mm_pak40"
+	("vehicle"  period(late) cd(1080) ci(60) t(cannon mediumcan) side(ger) crew(artilleryman:4) g(empl4) b(empl) cw(1) cp(16)
+	cost(500))
+}
+
+; 20mm Flakvierling - quad AA, devastating vs infantry and light vehicles
+{"20mm_flakvierling38"
+	("vehicle"  period(late) cd(900) ci(60) t(cannon) side(ger) crew(artilleryman:3) g(empl2) b(empl) cw(1) cp(10)
+	cost(315))
+}
+
+; 105mm leFH 18 - real artillery, game-changing indirect fire
+{"105mm_lefh18"
+	("vehicle"  period(late) cd(1200) ci(180) t(artillery) side(ger) crew(artilleryman:4) g(empl9) b(empl) cw(1) cp(26)
+	cost(750))
+}
+
+
+;=========== PHASE 3 TANKS ===========
+
+;LIGHT TANKS - first armor on the field
+
+; Panzer III M - light medium, first real tank available
+{"panzer3m"
+	("vehicle2" period(late) cd(900) ci(60) t(medium) side(ger) crew1(tankman:4) crew2(tank_commander:1) g(medium1) b(tanks) cw(6) cp(15)
+	cost(300))
+}
+
+;MEDIUM TANKS
+
+; Panzer III N - short 75mm, good vs infantry
+{"panzer3n"
+	("vehicle2" period(late) cd(960) ci(60) t(medium) side(ger) crew1(tankman:4) crew2(tank_commander:1) g(medium2) b(tanks) cw(6) cp(20)
+	cost(400))
+}
+
+; Panzer IV G - workhorse medium tank
+{"panzer4g"
+	("vehicle2" period(late) cd(1080) ci(60) t(medium) side(ger) crew1(tankman:4) crew2(tank_commander:1) g(medium3) b(tanks) cw(6) cp(24)
+	cost(500))
+}
+
+; Panzer IV H - uparmored medium
+{"panzer4h"
+	("vehicle2" period(late) cd(1140) ci(60) t(medium) side(ger) crew1(tankman:4) crew2(tank_commander:1) g(medium4) b(tanks) cw(6) cp(24)
+	cost(525))
+}
+
+;HEAVY TANKS - endgame monsters, massive Scrap investment
+
+; Panther - fast heavy, excellent gun
+{"panzer5a"
+	("vehicle2" period(late) cd(1380) ci(60) t(heavy) side(ger) crew1(tankman:4) crew2(tank_commander:1) g(heavy1) b(tanks) cw(6) cp(30)
+	cost(1200))
+}
+
+; Tiger I - iconic heavy tank, terrifying
+{"tiger1e"
+	("vehicle2" period(late) cd(1380) ci(60) t(heavy) side(ger) crew1(tankman:4) crew2(tank_commander:1) g(heavy2) b(tanks) cw(8) cp(30)
+	cost(1280))
+}
+
+
+;SPG / TANK DESTROYERS
+
+; Marder III - cheap TD, glass cannon
+{"marder3m"
+	("vehicle2" period(late) cd(900) ci(60) t(light) side(ger) crew1(tankman_pzjag:3) crew2(tank_commander_pzjag:1) g(spg1) b(tanks) cw(4) cp(20)
+	cost(500))
+}
+
+; Hetzer - small, well-armored TD
+{"hetzer"
+	("vehicle2" period(late) cd(1020) ci(60) t(medium) side(ger) crew1(tankman_pzjag:3) crew2(tank_commander_pzjag:1) g(spg2) b(tanks) cw(4) cp(20)
+	cost(530))
+}
+
+; StuG III G - versatile assault gun
+{"stug3g_late"
+	("vehicle2" period(late) cd(1080) ci(60) t(medium) side(ger) crew1(tankman_stug:3) crew2(tank_commander_stug:1) g(spg3) b(tanks) cw(6) cp(24)
+	cost(550))
+}
+
+; StuH 42 - howitzer on StuG chassis, anti-infantry
+{"stuh42"
+	("vehicle2" period(late) cd(1080) ci(180) t(medium) side(ger) crew1(tankman_stug:3) crew2(tank_commander_stug:1) g(spg4) b(tanks) cw(6) cp(24)
+	cost(600))
+}

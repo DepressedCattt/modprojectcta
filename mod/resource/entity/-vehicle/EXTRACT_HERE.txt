@@ -1,0 +1,29 @@
+VEHICLE ENTITY (.def) FILES GO HERE
+=====================================
+
+Extract vehicle definition files from:
+  <Steam>\steamapps\common\Call to Arms - Gates of Hell\resource\entity\entity.pak
+  Inside the pak: -vehicle\
+
+Vehicles are organized by nation and class:
+  -vehicle\ger\tank_heavy\     (e.g., Tiger, King Tiger)
+  -vehicle\ger\tank_medium\    (e.g., Panzer IV, Panther)
+  -vehicle\ger\tank_light\     (e.g., Panzer II, Luchs)
+  -vehicle\ger\spg\            (e.g., StuG, Jagdpanther)
+  -vehicle\rus\tank_heavy\     (e.g., IS-2, KV-1)
+  -vehicle\rus\tank_medium\    (e.g., T-34)
+  etc.
+
+The .def file for each vehicle controls:
+  - Inventory (ammunition loadout, fuel, supplies)
+  - Weapons (main gun, machine guns, smoke launchers)
+  - Armor values
+  - Engine/movement properties
+  - Crew positions
+
+EXAMPLE - To increase a Tiger's ammo loadout:
+  1. Extract the Tiger's folder from entity.pak
+  2. Open the .def file in Notepad++
+  3. Find the inventory section
+  4. Increase ammunition counts
+  5. Save the file in this folder with the same path structure

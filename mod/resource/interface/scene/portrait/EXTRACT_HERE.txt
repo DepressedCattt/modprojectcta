@@ -1,0 +1,9 @@
+SOLDIER PORTRAIT IMAGES GO HERE
+=================================
+
+Extract from:
+  <Steam>\steamapps\common\Call to Arms - Gates of Hell\resource\interface.pak
+  Inside the pak: interface\scene\portrait\
+
+These are the soldier pictures shown in the bottom-left during a match.
+Edit with GIMP, export as the same format (.dds or .tga).

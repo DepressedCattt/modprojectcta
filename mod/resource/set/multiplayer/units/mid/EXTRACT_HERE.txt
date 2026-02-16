@@ -1,0 +1,10 @@
+MID-WAR MULTIPLAYER UNIT DEFINITIONS GO HERE
+==============================================
+
+Extract files from your game's gamelogic.pak into this folder:
+  - units_ger.set    (German mid-war multiplayer units)
+  - units_rus.set    (Soviet mid-war multiplayer units)
+
+Location in game files:
+  <Steam>\steamapps\common\Call to Arms - Gates of Hell\resource\gamelogic.pak
+  Inside the pak: set\multiplayer\units\mid\

@@ -1,0 +1,23 @@
+CONQUEST UNIT DEFINITIONS
+==========================
+
+NOTE: Sticks & Stones is primarily a MULTIPLAYER DOMINATION mod.
+However, if you want to also support Conquest mode with the same
+escalation mechanics, extract these files from gamelogic.pak:
+
+  - units_ger.set
+  - units_rus.set
+  - inf_ger.set
+  - inf_rus.set
+  - settings.set
+  - settings_inf.set
+
+From: gamelogic.pak -> set/multiplayer/units/conquest/
+
+Conquest uses the research tree for unit gating, which actually maps
+PERFECTLY to the Sticks & Stones escalation concept:
+  - Stage 1-2: Primitive units only
+  - Stage 3-4: Mid-tier unlocks
+  - Stage 5:   Advanced/armor unlocks
+
+This is a LOWER PRIORITY than the domination mode setup.

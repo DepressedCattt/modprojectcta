@@ -1,0 +1,52 @@
+INFANTRY BREED FILES - DEFINES INDIVIDUAL SOLDIER LOADOUTS
+============================================================
+
+Extract from gamelogic.pak -> set/breed/mp/:
+  Each faction has: early/, mid/, late/ subfolders
+  Each .set file is ONE soldier type (rifleman, nco, mgun, etc.)
+
+FOR STICKS & STONES - CREATE THREE TIERS:
+
+PRIMITIVE (early/) - Phase 1 soldiers:
+  - Bolt-action rifle only (K98 or Mosin-Nagant)
+  - Reduced ammo (e.g., 30 rounds instead of 60)
+  - Basic grenades (1-2 instead of 3+)
+  - NO submachine guns
+  - NO anti-tank weapons  
+  - Side cap instead of helmet (visual distinction)
+  - Minimal equipment
+
+MID-TIER (mid/) - Phase 2 soldiers:
+  - SMGs (MP40, PPSh-41)
+  - Machine guns (MG42, DP-28)
+  - AT rifles (Panzerbuchse, PTRD)
+  - Standard ammo counts
+  - Helmets
+  - Engineers with mines/wire
+
+ADVANCED (late/) - Phase 3 soldiers:
+  - Assault rifles (StG 44, AVT-40)
+  - Panzerschreck / Panzerfaust teams
+  - Snipers with scoped rifles
+  - Flamethrower teams
+  - Full equipment loadout
+  - Officers
+
+BREED .SET FORMAT EXAMPLE:
+  {breed
+    {behaviour soldier}
+    {skin "ger_heer_39_rfl_1"}
+    {portrait "ger_regular"}
+    {icon "rifle"}
+    {nationality ger}
+    {armors
+      {head ger_sidecap_m39_var1_inf}
+    }
+    {inventory
+      {item "k98" filled}
+      {item "rifle_ger clip ammo" 30 5}
+      {item "m24 grenade" 1.0 0.5}
+      {item "bandage_ger" 2.0 0.5}
+      {in_hands 0}
+    }
+  }

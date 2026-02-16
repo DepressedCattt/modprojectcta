@@ -1,0 +1,9 @@
+HUMAN/GEAR TEXTURES GO HERE
+============================
+
+Extract soldier gear textures from:
+  <Steam>\steamapps\common\Call to Arms - Gates of Hell\resource\texture\common.pak
+  Inside the pak: _human\
+
+This folder contains headgear textures, equipment textures, etc.
+Edit with GIMP, export as .dds (Compression: None, No mipmaps).
